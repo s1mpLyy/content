@@ -1,5 +1,6 @@
 import { createError, defineEventHandler, getRouterParam, serverFetch, useRuntimeConfig } from 'nuxt/server'
 import { joinURL, withoutBase } from 'ufo'
+import { getCollectionFromPath } from '../../internal/api-path'
 
 interface AssetsBinding {
   fetch: (input: URL) => Promise<Response>
@@ -11,7 +12,7 @@ interface CloudflareRequest {
 
 export default defineEventHandler(async (event) => {
   const { baseURL } = useRuntimeConfig().app
-  const collection = getRouterParam(event, 'collection') || withoutBase(event.url.pathname, baseURL).split('/')[2] || ''
+  const collection = getRouterParam(event, 'collection') || getCollectionFromPath(withoutBase(event.url.pathname, baseURL))
   event.res.headers.set('Content-Type', 'text/plain')
 
   const dumpPath = `/dump.${collection}.sql`

@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import { checksums } from '#content/manifest'
+import { apiBase, checksums } from '#content/manifest'
 import type { ContentEvent } from './event'
 
 export interface ContentFetchOptions {
@@ -50,7 +50,7 @@ async function fetchContent<T>(
     headers[name] = undefined
   }
 
-  const url = `/__nuxt_content/${collection}/${path}`
+  const url = `${apiBase}/${collection}/${path}`
   return fetch<T>(event, url, {
     ...options,
     headers: {

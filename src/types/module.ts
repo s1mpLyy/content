@@ -84,6 +84,15 @@ export interface ModuleOptions {
    * @default true
    */
   llms?: boolean
+  /**
+   * Path prefix of the internal routes that serve collection dumps and queries.
+   * It is always resolved relative to `app.baseURL`.
+   *
+   * Change it when several Nuxt Content apps are served from one domain and share the same `app.baseURL`.
+   *
+   * @default '/__nuxt_content'
+   */
+  apiBase?: string
 
   renderer: {
     /**

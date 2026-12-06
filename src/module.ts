@@ -37,6 +37,7 @@ import { parseSourceBase } from './utils/source'
 import { databaseVersion, getLocalDatabase, refineDatabaseConfig, resolveDatabaseAdapter } from './utils/database'
 import type { CacheEntry, ParsedContentFile } from './types'
 import { initiateValidatorsContext } from './utils/dependencies'
+import { normalizeApiBase } from './utils/api'
 
 // Export public utils
 export * from './utils'
@@ -110,6 +111,7 @@ export default defineNuxtModule<ModuleOptions>({
   async setup(options, nuxt) {
     const resolver = createResolver(import.meta.url)
     const manifest: Manifest = {
+      apiBase: normalizeApiBase(options.apiBase),
       checksumStructure: {},
       checksum: {},
       dump: {},
@@ -176,8 +178,8 @@ export default defineNuxtModule<ModuleOptions>({
     // Prerender public collection dumps by default so browsers can fetch them.
     nuxt.options.routeRules ||= {}
 
-    nuxt.options.routeRules![`/__nuxt_content/**`] = {
-      ...nuxt.options.routeRules![`/__nuxt_content/**`],
+    nuxt.options.routeRules![`${manifest.apiBase}/**`] = {
+      ...nuxt.options.routeRules![`${manifest.apiBase}/**`],
       // @ts-expect-error - Prevent nuxtseo from indexing nuxt-content routes
       robots: false,
       cache: false,
@@ -185,7 +187,7 @@ export default defineNuxtModule<ModuleOptions>({
 
     manifest.collections.forEach((collection) => {
       if (!collection.private) {
-        const key = `/__nuxt_content/${collection.name}/sql_dump.txt`
+        const key = `${manifest.apiBase}/${collection.name}/sql_dump.txt`
         nuxt.options.routeRules![key] = defu(nuxt.options.routeRules![key], { prerender: true })
       }
     })
@@ -220,7 +222,7 @@ export default defineNuxtModule<ModuleOptions>({
       if (queryHandler) {
         manifest.collections.forEach((collection) => {
           config.handlers!.push({
-            route: `/__nuxt_content/${collection.name}/query`,
+            route: `${manifest.apiBase}/${collection.name}/query`,
             handler: queryHandler,
           })
         })

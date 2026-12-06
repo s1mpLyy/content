@@ -234,6 +234,7 @@ export const manifestTemplate = (manifest: Manifest) => ({
     }, {} as Record<string, unknown>)
 
     return [
+      `export const apiBase = ${JSON.stringify(manifest.apiBase)}`,
       `export const checksums = ${JSON.stringify(manifest.checksum, null, 2)}`,
       `export const checksumsStructure = ${JSON.stringify(manifest.checksumStructure, null, 2)}`,
       '',

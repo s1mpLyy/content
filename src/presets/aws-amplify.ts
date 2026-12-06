@@ -6,13 +6,13 @@ import { isNodeSqliteAvailable } from '../utils/dependencies'
 export default definePreset({
   name: 'aws-amplify',
   parent: nodePreset,
-  async setup(options, nuxt) {
+  async setup(options, nuxt, { manifest }) {
     options.database ||= { type: 'sqlite', filename: '/tmp/contents.sqlite' }
 
     // Fetching assets on server side is not working with AWS Amplify
     // Disable prerendering to avoid fetching assets on server side
     Object.keys(nuxt.options.routeRules || {}).forEach((route) => {
-      if (route.startsWith('/__nuxt_content/') && route.endsWith('/sql_dump.txt')) {
+      if (route.startsWith(`${manifest.apiBase}/`) && route.endsWith('/sql_dump.txt')) {
         nuxt.options.routeRules![route]!.prerender = false
       }
     })

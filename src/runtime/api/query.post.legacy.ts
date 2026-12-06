@@ -1,4 +1,5 @@
 import { eventHandler, getRouterParam, readBody, getHeader, createError } from 'h3'
+import { getCollectionFromPath } from '../internal/api-path'
 import loadDatabaseAdapter, { checkAndImportDatabaseIntegrity } from '../internal/database.server'
 import { assertSafeQuery, MAX_QUERY_BODY_BYTES } from '../internal/security'
 import type { RuntimeConfig } from '@nuxt/content'
@@ -14,7 +15,7 @@ export default eventHandler(async (event) => {
   }
 
   const { sql } = await readBody(event)
-  const collection = getRouterParam(event, 'collection')! || event.path?.split('/')?.[2] || ''
+  const collection = getRouterParam(event, 'collection')! || getCollectionFromPath(event.path)
 
   assertSafeQuery(sql, collection)
 

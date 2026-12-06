@@ -1,8 +1,9 @@
 import { eventHandler, getRouterParam, setHeader } from 'h3'
 import { useStorage } from 'nitropack/runtime'
+import { getCollectionFromPath } from '../../internal/api-path'
 
 export default eventHandler(async (event) => {
-  const collection = getRouterParam(event, 'collection')! || event.path?.split('/')?.[2] || ''
+  const collection = getRouterParam(event, 'collection')! || getCollectionFromPath(event.path)
   setHeader(event, 'Content-Type', 'text/plain')
 
   const ASSETS = event?.context?.cloudflare?.env.ASSETS || process.env.ASSETS

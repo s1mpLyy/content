@@ -9,7 +9,7 @@ export default definePreset({
   setup(_options, _nuxt, { resolver, manifest }) {
     manifest.collections.map((collection) => {
       addServerHandler({
-        route: `/__nuxt_content/${collection.name}/sql_dump.txt`,
+        route: `${manifest.apiBase}/${collection.name}/sql_dump.txt`,
         handler: {
           nuxt: resolver.resolve('./runtime/presets/cloudflare/database-handler'),
           nitro2: resolver.resolve('./runtime/presets/cloudflare/database-handler.legacy'),

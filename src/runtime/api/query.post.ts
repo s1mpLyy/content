@@ -1,5 +1,6 @@
 import { createError, defineEventHandler, getRequestHeader, getRouterParam, readBody, useRuntimeConfig } from 'nuxt/server'
 import { withoutBase } from 'ufo'
+import { getCollectionFromPath } from '../internal/api-path'
 import loadDatabaseAdapter, { checkAndImportDatabaseIntegrity } from '../internal/database.server'
 import { assertSafeQuery, MAX_QUERY_BODY_BYTES } from '../internal/security'
 import type { RuntimeConfig } from '@nuxt/content'
@@ -15,7 +16,7 @@ export default defineEventHandler(async (event) => {
 
   const { sql } = await readBody<{ sql: string }>(event)
   const config = useRuntimeConfig()
-  const collection = getRouterParam(event, 'collection') || withoutBase(event.url.pathname, config.app.baseURL).split('/')[2] || ''
+  const collection = getRouterParam(event, 'collection') || getCollectionFromPath(withoutBase(event.url.pathname, config.app.baseURL))
 
   assertSafeQuery(sql, collection)
 

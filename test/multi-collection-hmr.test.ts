@@ -68,6 +68,7 @@ describe('multi-collection HMR — file matched by multiple collections', () => 
     }
 
     const manifest: Manifest = {
+      apiBase: '/__nuxt_content',
       collections: [contentCollection, blogCollection],
       dump: { content: [], blog: [] },
       checksum: {},
